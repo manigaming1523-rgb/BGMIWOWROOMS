@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'nqtU3fDFa6e0VhUJ16XBy2Zbw223';
+    }
+    function count(v, max) {
+      return v is int && v >= 0 && v <= max;
+    }
+    function valid(d) {
+      return d.keys().hasOnly(['playerName','kills','damage','assists','roundWins','result','matchName','createdAt'])
+        && d.keys().hasAll(['playerName','kills','damage','assists','roundWins','result','matchName','createdAt'])
+        && d.playerName is string && d.playerName.size() > 0 && d.playerName.size() <= 32
+        && d.matchName is string && d.matchName.size() > 0 && d.matchName.size() <= 60
+        && count(d.kills, 9999) && count(d.damage, 100000)
+        && count(d.assists, 9999) && count(d.roundWins, 999)
+        && d.result in ['WIN','LOSS']
+        && d.createdAt is timestamp;
+    }
+
+    match /playerResults/{id} {
+      allow read: if true;
+      allow create: if isAdmin() && valid(request.resource.data) && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin() && valid(request.resource.data) && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
+    // Keeps your earlier Next.js app working
+    match /hubMatches/{id} {
+      allow read: if true;
+      allow create: if isAdmin() && request.resource.data.keys().hasOnly(['result'])
+        && request.resource.data.result is string && request.resource.data.result.size() < 50000;
+    }
+  }
+}

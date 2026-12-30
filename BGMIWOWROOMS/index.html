@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BGMI ESPORTS HUB</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section class="leaderboard">
+        <h2>🏆 TOP 5 PLAYERS</h2>
+
+        <div id="top5Leaderboard">
+            <p>Loading leaderboard...</p>
+        </div>
+    </section>
+
+    <header>
+        <a class="logo" href="#results"><b>BGMI</b> ESPORTS HUB</a>
+    </header>
+
+    <nav>
+        <a href="#results">Results</a>
+        <a href="#history">Match history</a>
+        <a href="#tournament">Tournament</a>
+        <a href="#admin">Admin</a>
+    </nav>
+
+    <main>
+        <section id="results">
+            <div class="bar">
+                <h1>Player match results</h1>
+                <label>Match <select id="filter"></select></label>
+            </div>
+
+            <p id="state" role="status">
+                <span class="spinner"></span> Loading results…
+            </p>
+
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player name</th>
+                            <th>Kills</th>
+                            <th>Damage</th>
+                            <th>Assists</th>
+                            <th>Round wins</th>
+                            <th>Deaths</th>
+                            <th>K/D</th>
+                            <th>Kills / Round</th>
+                            <th>Kills / Match</th>
+                            <th>Overall result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="history">
+            <h2>Match history</h2>
+            <div id="matches" class="cards"></div>
+        </section>
+
+        <section id="tournament">
+            <h2>BGMI Esports Hub Room Tournament</h2>
+            <p>Custom room matches, with player results published by the tournament administrator. Players are ranked by kills.</p>
+            <div id="info" class="cards"></div>
+        </section>
+
+        <section id="admin">
+            <h2>Admin</h2>
+            <p id="message" role="status"></p>
+
+            <form id="login">
+                <label>
+                    Email
+                    <input name="email" type="email" autocomplete="username" required>
+                </label>
+
+                <label>
+                    Password
+                    <input name="password" type="password" autocomplete="current-password" required>
+                </label>
+
+                <button>Log in</button>
+            </form>
+
+            <div id="dashboard" hidden>
+                <aside>
+                    <button data-tab="overview">Overview</button>
+                    <button data-tab="players">Players</button>
+                    <button data-tab="manage">Matches</button>
+                    <button data-tab="records">Results</button>
+                    <button id="logout">Log out</button>
+                </aside>
+
+                <div>
+                    <div data-panel="overview" id="stats" class="cards"></div>
+                    <div data-panel="players" id="playerList"></div>
+                    <div data-panel="manage" id="matchList"></div>
+
+                    <div data-panel="records">
+
+                        <!-- ADD OR EDIT PLAYER RESULT -->
+                        <form id="editor">
+
+                            <label>
+                                Player name
+                                <input name="playerName" maxlength="32" required>
+                            </label>
+
+                            <label>
+                                Match name
+                                <input name="matchName" maxlength="60" required>
+                            </label>
+
+                            <label>
+                                Kills
+                                <input name="kills" type="number" min="0" max="9999" step="1" required>
+                            </label>
+
+                            <label>
+                                Damage
+                                <input name="damage" type="number" min="0" max="100000" step="1" required>
+                            </label>
+
+                            <label>
+                                Assists
+                                <input name="assists" type="number" min="0" max="9999" step="1" required>
+                            </label>
+
+                            <label>
+                                Round wins
+                                <input name="roundWins" type="number" min="0" max="999" step="1" required>
+                            </label>
+
+                            <label>
+                                Deaths
+                                <input name="deaths" type="number" min="0" max="999" step="1" value="0" required>
+                            </label>
+
+                            <label>
+                                Rounds played
+                                <input name="roundsPlayed" type="number" min="0" max="999" step="1" value="0" required>
+                            </label>
+
+                            <label>
+                                Result
+                                <select name="result">
+                                    <option>WIN</option>
+                                    <option>LOSS</option>
+                                </select>
+                            </label>
+
+                            <button id="save">Save result</button>
+                            <button type="button" id="cancel" hidden>Cancel edit</button>
+
+                        </form>
+
+                        <div id="recordList"></div>
+
+                        <!-- AI IMPORT -->
+                        <div class="ai-import">
+                            <h3>AI Match Results Import</h3>
+                            <p>Paste the JSON generated by ChatGPT below.</p>
+
+                            <label for="aiJson">ChatGPT results JSON</label>
+
+                            <textarea id="aiJson" rows="10" placeholder='{"matchName":"Match 1","players":[{"playerName":"MANNI","kills":8,"damage":1250,"assists":4,"roundWins":3,"deaths":2,"roundsPlayed":5,"result":"WIN"}]}'></textarea>
+
+                            <button type="button" id="importAI">
+                                Import All Players to Firebase
+                            </button>
+
+                            <p id="importMessage" role="status"></p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>BGMI ESPORTS HUB</footer>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+
+</html>
